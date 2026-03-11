@@ -1,0 +1,58 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# メディアファイル（画像）の保存場所
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+# ローカル開発用（後で削除）
+# local_backend: true
+
+collections:
+  # ===== 記事 =====
+  - name: "articles"
+    label: "記事"
+    folder: "content/articles"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "タイトル", name: "title", widget: "string" }
+      - label: "カテゴリ"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "はじめての宝石", value: "first-gem" }
+          - { label: "宝石ガイド", value: "gem-guide" }
+          - { label: "選び方", value: "how-to-choose" }
+          - { label: "用語・基礎知識", value: "basics" }
+          - { label: "イベントレポート", value: "event" }
+      - { label: "公開日", name: "date", widget: "datetime", format: "YYYY/MM/DD" }
+      - { label: "サムネイル画像", name: "thumbnail", widget: "image", required: false }
+      - label: "タグ"
+        name: "tags"
+        widget: "list"
+        allow_add: true
+        field: { label: "タグ", name: "tag", widget: "string" }
+      - { label: "抜粋（一覧に表示される説明文）", name: "excerpt", widget: "text", required: false }
+      - { label: "本文", name: "body", widget: "markdown" }
+      - label: "セクション"
+        name: "section"
+        widget: "select"
+        default: "新着記事"
+        options:
+          - { label: "新着記事", value: "new" }
+          - { label: "イベントレポート", value: "event" }
+          - { label: "資料ダウンロード", value: "download" }
+
+  # ===== サイト設定 =====
+  - name: "settings"
+    label: "サイト設定"
+    files:
+      - label: "基本設定"
+        name: "general"
+        file: "content/settings/general.json"
+        fields:
+          - { label: "サイト名", name: "site_name", widget: "string", default: "Gemity Guide" }
+          - { label: "サイト説明文", name: "description", widget: "text" }
+          - { label: "お問い合わせメールアドレス", name: "contact_email", widget: "string" }

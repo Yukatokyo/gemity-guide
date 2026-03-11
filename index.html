@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemity Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Sans+JP:wght@300;400;500;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #F03B8F;
+    --pink-light: #FF6AB0;
+    --pink-bg: #FFF0F7;
+    --orange: #E8752A;
+    --gold: #C9A84C;
+    --dark: #1a1a1a;
+    --gray: #666;
+    --gray-light: #f5f5f5;
+    --white: #fff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: var(--pink);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(240,59,143,0.3);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0;
+    text-decoration: none;
+    white-space: nowrap;
+    margin-right: 40px;
+  }
+
+  .logo span {
+    font-family: 'Dancing Script', cursive;
+    font-size: 10px;
+    vertical-align: super;
+    margin-left: 2px;
+    opacity: 0.9;
+  }
+
+  nav {
+    display: flex;
+    gap: 0;
+    flex: 1;
+  }
+
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    padding: 0 18px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    transition: background 0.2s;
+    letter-spacing: 0;
+  }
+
+  nav a:hover { background: rgba(255,255,255,0.15); }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-left: auto;
+    border-left: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .header-right a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 0 20px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .header-right a:hover { background: rgba(255,255,255,0.15); }
+
+  .header-right svg { width: 15px; height: 15px; }
+
+  /* ===== HERO SLIDER ===== */
+  .hero {
+    background: #fafafa;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-slide {
+    display: flex;
+    align-items: stretch;
+    min-height: 420px;
+  }
+
+  .hero-text {
+    flex: 1;
+    padding: 60px 50px 60px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #fafafa;
+  }
+
+  .hero-category {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .hero-category-bar {
+    width: 3px;
+    height: 14px;
+    background: var(--pink);
+  }
+
+  .hero-category-label {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 0;
+  }
+
+  .hero-date {
+    font-size: 12px;
+    color: var(--gray);
+    margin-left: 8px;
+  }
+
+  .hero-title {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    color: var(--dark);
+  }
+
+  .hero-excerpt {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--gray);
+    margin-bottom: 24px;
+  }
+
+  .hero-tag {
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  .hero-image {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    max-width: 580px;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-image-logo {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: white;
+    opacity: 0.9;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .hero-controls {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px;
+    background: #fafafa;
+    border-top: 1px solid #eee;
+  }
+
+  .hero-btn {
+    width: 36px;
+    height: 36px;
+    background: var(--dark);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: background 0.2s;
+  }
+
+  .hero-btn:hover { background: var(--pink); }
+
+  /* ===== SECTIONS ===== */
+  .section-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin-bottom: 12px;
+  }
+
+  .section-accent {
+    width: 32px;
+    height: 3px;
+    background: var(--orange);
+    margin: 0 auto 40px;
+  }
+
+  /* ===== NEW ARTICLES ===== */
+  .new-articles {
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .article-card {
+    background: white;
+    border: 1px solid #eee;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .article-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+  }
+
+  .card-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-img-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-img-logo {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    color: white;
+    opacity: 0.85;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+
+  .card-body {
+    padding: 18px 20px 20px;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .card-category {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--gray);
+  }
+
+  .cat-bar {
+    width: 2px;
+    height: 11px;
+    background: var(--pink);
+  }
+
+  .cat-bar.orange { background: var(--orange); }
+
+  .card-date {
+    font-size: 11px;
+    color: var(--gray);
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .card-excerpt {
+    font-size: 12px;
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .card-tag {
+    font-size: 11px;
+    color: var(--gray);
+  }
+
+  /* ===== EVENT REPORT ===== */
+  .event-section {
+    padding: 60px 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .event-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  .event-title-block .section-title {
+    text-align: left;
+  }
+
+  .event-title-block .section-accent {
+    margin: 0 0 0 0;
+  }
+
+  .event-nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  .event-btn {
+    width: 40px;
+    height: 40px;
+    background: var(--dark);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .event-btn:hover { background: var(--pink); }
+
+  .event-slider-wrapper {
+    overflow: hidden;
+  }
+
+  .event-slider {
+    display: flex;
+    gap: 24px;
+    transition: transform 0.4s ease;
+  }
+
+  .event-card {
+    min-width: calc(25% - 18px);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .event-card img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .event-date {
+    font-size: 12px;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+
+  .event-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .event-card-tags {
+    font-size: 11px;
+    color: var(--gray);
+  }
+
+  /* ===== DIVIDER ===== */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #ddd, transparent);
+    margin: 0 40px;
+  }
+
+  /* ===== DOWNLOAD SECTION ===== */
+  .download-section {
+    background: var(--gray-light);
+    padding: 60px 40px;
+  }
+
+  .download-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .download-card {
+    background: white;
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    border: 1px solid #eee;
+  }
+
+  .download-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+  }
+
+  .download-card img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+  }
+
+  .download-card-body {
+    padding: 14px 16px;
+  }
+
+  .download-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .download-card-desc {
+    font-size: 11px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    color: white;
+    padding: 48px 60px 32px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  .footer-tagline {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0;
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: 60px;
+  }
+
+  .footer-nav-col h4 {
+    font-size: 12px;
+    letter-spacing: 0;
+    color: var(--pink-light);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .footer-nav-col a {
+    display: block;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+
+  .footer-nav-col a:hover { color: white; }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-slide { animation: fadeInUp 0.6s ease forwards; }
+  .article-card { animation: fadeInUp 0.5s ease forwards; }
+
+  /* ===== CATEGORY BADGE ===== */
+  .category-pill {
+    display: inline-block;
+    padding: 2px 10px;
+    background: var(--pink-bg);
+    color: var(--pink);
+    font-size: 11px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  /* ===== SEARCH BAR ===== */
+  .search-bar {
+    display: none;
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 16px 40px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    z-index: 99;
+    animation: fadeInUp 0.3s ease;
+  }
+
+  .search-bar.open { display: block; }
+
+  .search-input-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+  }
+
+  .search-input {
+    flex: 1;
+    padding: 10px 16px;
+    border: 2px solid var(--pink);
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+  }
+
+  .search-submit {
+    padding: 10px 24px;
+    background: var(--pink);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .articles-grid { grid-template-columns: repeat(2, 1fr); }
+    .download-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-slide { flex-direction: column; }
+    .hero-image { max-width: 100%; height: 260px; }
+    .event-card { min-width: calc(50% - 12px); }
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 0 20px; }
+    nav { display: none; }
+    .articles-grid { grid-template-columns: 1fr; }
+    .download-grid { grid-template-columns: 1fr; }
+    .event-card { min-width: calc(100% - 12px); }
+    .new-articles, .event-section { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SEARCH BAR -->
+<div class="search-bar" id="searchBar">
+  <div class="search-input-wrapper">
+    <input class="search-input" type="text" placeholder="記事を検索...">
+    <button class="search-submit">検索</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">Gemity Guide<span>✦</span></a>
+  <nav>
+    <a href="#">はじめての宝石</a>
+    <a href="#">宝石ガイド</a>
+    <a href="#">選び方</a>
+    <a href="#">用語・基礎知識</a>
+  </nav>
+  <div class="header-right">
+    <a href="#" onclick="toggleSearch(event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      記事を探す
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+      </svg>
+      お問い合わせ
+    </a>
+  </div>
+</header>
+
+<!-- HERO SLIDER -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-slide" id="heroSlide">
+      <div class="hero-text">
+        <div class="hero-category">
+          <div class="hero-category-bar"></div>
+          <span class="hero-category-label">宝石ガイド</span>
+          <span class="hero-date">2023/04/13</span>
+        </div>
+        <h2 class="hero-title" id="heroTitle">なぜ今、エシカルジュエリーが<br>選ばれているの？</h2>
+        <p class="hero-excerpt" id="heroExcerpt">ジュエリーは、ただの装飾品ではありません。ジュエリーとは、「価値観」をまとうものです。最近エシカルジュエリーという言葉をよく耳にしませんか？でも実際には、いったいどういう意味なのでしょうか…</p>
+        <div class="card-tags">
+          <span class="card-tag" id="heroTag">#デザイン</span>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=800&q=80" alt="エシカルジュエリー" id="heroImg">
+        <div class="hero-image-logo">Gemity</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-controls">
+    <button class="hero-btn" onclick="prevSlide()">&#8592;</button>
+    <button class="hero-btn" onclick="nextSlide()">&#8594;</button>
+  </div>
+</div>
+
+<!-- NEW ARTICLES -->
+<section style="padding: 60px 0 0;">
+  <div style="max-width:1200px; margin:0 auto; padding: 0 40px;">
+    <h2 class="section-title">新着記事</h2>
+    <div class="section-accent"></div>
+    <div class="articles-grid">
+
+      <a class="article-card" href="#">
+        <div class="card-img-wrapper">
+          <img class="card-img" src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=600&q=80" alt="">
+          <div class="card-img-logo">Gemity</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="card-category"><div class="cat-bar"></div>宝石ガイド</div>
+            <span class="card-date">2023/04/13</span>
+          </div>
+          <h3 class="card-title">なぜ今、エシカルジュエリーが選ばれているの？</h3>
+          <p class="card-excerpt">ジュエリーは、ただの装飾品ではありません。価値観をまとうものです。</p>
+          <div class="card-tags"><span class="card-tag">#デザイン</span></div>
+        </div>
+      </a>
+
+      <a class="article-card" href="#">
+        <div class="card-img-wrapper">
+          <img class="card-img" src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80" alt="">
+          <div class="card-img-logo">Gemity</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="card-category"><div class="cat-bar"></div>宝石ガイド</div>
+            <span class="card-date">2023/04/13</span>
+          </div>
+          <h3 class="card-title">日本で宝石は採掘できる？</h3>
+          <p class="card-excerpt">意外と知られていない、日本国内で採掘できる宝石の種類を解説します。</p>
+          <div class="card-tags"><span class="card-tag">#宝石</span> <span class="card-tag">#採掘</span></div>
+        </div>
+      </a>
+
+      <a class="article-card" href="#">
+        <div class="card-img-wrapper">
+          <img class="card-img" src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&q=80" alt="">
+          <div class="card-img-logo">Gemity</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="card-category"><div class="cat-bar"></div>宝石ガイド</div>
+            <span class="card-date">2023/04/13</span>
+          </div>
+          <h3 class="card-title">ダイヤモンドが高い理由はなぜ？</h3>
+          <p class="card-excerpt">ダイヤモンドの価値を決める4Cとは？初心者にも分かりやすく解説します。</p>
+          <div class="card-tags"><span class="card-tag">#ダイヤモンド</span> <span class="card-tag">#宝石</span> <span class="card-tag">#宝石の基礎知識</span></div>
+        </div>
+      </a>
+
+      <a class="article-card" href="#">
+        <div class="card-img-wrapper">
+          <img class="card-img" src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80" alt="">
+          <div class="card-img-logo">Gemity</div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <div class="card-category"><div class="cat-bar orange"></div>用語・基礎知識</div>
+            <span class="card-date">2023/04/13</span>
+          </div>
+          <h3 class="card-title">宝石の世界へようこそ 💎</h3>
+          <p class="card-excerpt">宝石初心者のための入門ガイド。種類・選び方・お手入れ方法まで網羅。</p>
+          <div class="card-tags"><span class="card-tag">#宝石</span> <span class="card-tag">#宝石の基礎知識</span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="height:60px;"></div>
+<div class="section-divider"></div>
+
+<!-- EVENT REPORT -->
+<section class="event-section">
+  <div class="event-header">
+    <div class="event-title-block">
+      <h2 class="section-title" style="text-align:left;">イベントレポート</h2>
+      <div class="section-accent" style="margin:8px 0 0 0;"></div>
+    </div>
+    <div class="event-nav">
+      <button class="event-btn" onclick="slideEvent(-1)">&#8592;</button>
+      <button class="event-btn" onclick="slideEvent(1)">&#8594;</button>
+    </div>
+  </div>
+  <div class="event-slider-wrapper">
+    <div class="event-slider" id="eventSlider">
+      <a class="event-card" href="#">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&q=80" alt="">
+        <div class="event-date">2023/04/13</div>
+        <div class="event-card-title">宝石の世界へようこそ 💎</div>
+        <div class="event-card-tags">#宝石 #宝石の基礎知識</div>
+      </a>
+      <a class="event-card" href="#">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&q=80" alt="">
+        <div class="event-date">2023/04/13</div>
+        <div class="event-card-title">宝石の世界へようこそ 💎</div>
+        <div class="event-card-tags">#宝石 #宝石の基礎知識</div>
+      </a>
+      <a class="event-card" href="#">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&q=80" alt="">
+        <div class="event-date">2023/04/13</div>
+        <div class="event-card-title">宝石の世界へようこそ 💎</div>
+        <div class="event-card-tags">#宝石 #宝石の基礎知識</div>
+      </a>
+      <a class="event-card" href="#">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&q=80" alt="">
+        <div class="event-date">2023/04/13</div>
+        <div class="event-card-title">宝石の世界へようこそ 💎</div>
+        <div class="event-card-tags">#宝石 #宝石の基礎知識</div>
+      </a>
+      <a class="event-card" href="#">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&q=80" alt="">
+        <div class="event-date">2023/04/13</div>
+        <div class="event-card-title">宝石の世界へようこそ 💎</div>
+        <div class="event-card-tags">#宝石 #宝石の基礎知識</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider"></div>
+
+<!-- DOWNLOAD -->
+<section class="download-section">
+  <h2 class="section-title">資料ダウンロード</h2>
+  <div class="section-accent"></div>
+  <div class="download-grid">
+    <div class="download-card">
+      <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=400&q=80" alt="">
+      <div class="download-card-body">
+        <div class="download-card-title">宝石入門ガイドブック</div>
+        <div class="download-card-desc">初心者向けの宝石の基礎知識をまとめた無料PDF資料です。</div>
+      </div>
+    </div>
+    <div class="download-card">
+      <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=400&q=80" alt="">
+      <div class="download-card-body">
+        <div class="download-card-title">ジュエリー選びの完全ガイド</div>
+        <div class="download-card-desc">自分に合うジュエリーの選び方をわかりやすく解説します。</div>
+      </div>
+    </div>
+    <div class="download-card">
+      <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=400&q=80" alt="">
+      <div class="download-card-body">
+        <div class="download-card-title">宝石用語辞典</div>
+        <div class="download-card-desc">よく使われる宝石・ジュエリー用語を50音順に収録。</div>
+      </div>
+    </div>
+    <div class="download-card">
+      <img src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=400&q=80" alt="">
+      <div class="download-card-body">
+        <div class="download-card-title">お手入れマニュアル</div>
+        <div class="download-card-desc">大切なジュエリーを長持ちさせるためのお手入れ方法。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Gemity Guide</div>
+        <div class="footer-tagline">初心者のための宝石・ジュエリーメディア</div>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-nav-col">
+          <h4>CONTENTS</h4>
+          <a href="#">はじめての宝石</a>
+          <a href="#">宝石ガイド</a>
+          <a href="#">選び方</a>
+          <a href="#">用語・基礎知識</a>
+        </div>
+        <div class="footer-nav-col">
+          <h4>MEDIA</h4>
+          <a href="#">新着記事</a>
+          <a href="#">イベントレポート</a>
+          <a href="#">資料ダウンロード</a>
+        </div>
+        <div class="footer-nav-col">
+          <h4>ABOUT</h4>
+          <a href="#">Gemity Guideについて</a>
+          <a href="#">お問い合わせ</a>
+          <a href="#">プライバシーポリシー</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2023 Gemity Guide. All rights reserved.</span>
+      <span>Powered by love for gemstones ✦</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hero slider data
+  const slides = [
+    {
+      cat: '宝石ガイド', date: '2023/04/13',
+      title: 'なぜ今、エシカルジュエリーが<br>選ばれているの？',
+      excerpt: 'ジュエリーは、ただの装飾品ではありません。ジュエリーとは、「価値観」をまとうものです。最近エシカルジュエリーという言葉をよく耳にしませんか？',
+      tag: '#デザイン',
+      img: 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=800&q=80'
+    },
+    {
+      cat: '宝石ガイド', date: '2023/04/13',
+      title: '日本で宝石は<br>採掘できる？',
+      excerpt: '意外と知られていない日本の宝石事情。北海道から九州まで、実は様々な宝石が採掘されている場所があります。',
+      tag: '#宝石 #採掘',
+      img: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80'
+    },
+    {
+      cat: '宝石ガイド', date: '2023/04/13',
+      title: 'ダイヤモンドが<br>高い理由はなぜ？',
+      excerpt: 'ダイヤモンドの価値を決める4Cとは何か。カット・カラー・クラリティ・カラットについてわかりやすく解説します。',
+      tag: '#ダイヤモンド #宝石の基礎知識',
+      img: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=800&q=80'
+    }
+  ];
+
+  let currentSlide = 0;
+
+  function updateHero() {
+    const s = slides[currentSlide];
+    document.getElementById('heroTitle').innerHTML = s.title;
+    document.getElementById('heroExcerpt').textContent = s.excerpt;
+    document.getElementById('heroTag').textContent = s.tag;
+    document.getElementById('heroImg').src = s.img;
+    const slide = document.getElementById('heroSlide');
+    slide.style.animation = 'none';
+    slide.offsetHeight;
+    slide.style.animation = 'fadeInUp 0.5s ease forwards';
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    updateHero();
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    updateHero();
+  }
+
+  // Auto slide
+  setInterval(nextSlide, 5000);
+
+  // Event slider
+  let eventPos = 0;
+  function slideEvent(dir) {
+    const slider = document.getElementById('eventSlider');
+    const card = slider.querySelector('.event-card');
+    const cardWidth = card.offsetWidth + 24;
+    const maxPos = slider.children.length - 4;
+    eventPos = Math.max(0, Math.min(eventPos + dir, maxPos));
+    slider.style.transform = `translateX(-${eventPos * cardWidth}px)`;
+  }
+
+  // Search
+  function toggleSearch(e) {
+    e.preventDefault();
+    const bar = document.getElementById('searchBar');
+    bar.classList.toggle('open');
+    if (bar.classList.contains('open')) bar.querySelector('input').focus();
+  }
+
+  // Close search on outside click
+  document.addEventListener('click', (e) => {
+    const bar = document.getElementById('searchBar');
+    if (!bar.contains(e.target) && !e.target.closest('.header-right a')) {
+      bar.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

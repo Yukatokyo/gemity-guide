@@ -1,0 +1,13 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+
+# 全ページをindex.htmlにフォールバック（SPAサポート）
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
